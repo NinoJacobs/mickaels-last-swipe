@@ -7,6 +7,7 @@
   const demoPhotos = new Set();
   let deck = [], results = [], index = 0, phase = 'intro', revealed = false, gesture = null;
   let cardMotion = null;
+  let bioObserver = null;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const heart = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S3 14.7 3 8.5a4.5 4.5 0 0 1 9-1 4.5 4.5 0 0 1 9 1C21 14.7 12 20 12 20Z" fill="currentColor"/></svg>';
@@ -32,7 +33,7 @@
   }
   function intro() {
     phase = 'intro';
-    app.innerHTML = `<section class="intro"><div class="intro-copy"><p class="eyebrow">THE BACHELOR PARTY EDITION</p><h1>Mickael’s<br>last <em>swipe.</em></h1><p class="intro-lede">You know the guys.<br>But do you know your type?</p><div class="intro-rules"><p><span>1</span> Swipe left to pass. Right to match.</p><p><span>2</span> Defend your taste. Guess the guy.</p><p><span>3</span> Reveal. Laugh. Repeat.</p></div><button id="deal" class="primary deal">Deal the profiles ${heart}</button><p class="table-note">${profiles.length} profiles · no timer · pizza encouraged</p></div><div class="intro-art" aria-hidden="true"><div class="intro-glow"></div><div class="preview-card preview-back"><img src="./assets/demo/portrait-03.svg" alt=""><div class="preview-caption">Ruby Roulette<small>Professional good influence</small></div></div><div class="preview-card preview-front"><img src="./assets/demo/portrait-01.svg" alt=""><span class="preview-demo">DEMO PROFILE</span><span class="preview-like">LIKE</span><div class="preview-caption">Bella Mozzarella<small>Chief pizza officer</small><span class="preview-hobby">Extra cheese</span></div></div><div class="match-bubble">${heart}<div>It’s a match!<small>YOU’VE GOT SOME EXPLAINING TO DO.</small></div></div></div></section><footer class="intro-footer"><span>ONE GROOM. ${profiles.length} FAMILIAR FACES.</span><span>Pass. Match. Guess.</span></footer>`;
+    app.innerHTML = `<section class="intro"><div class="intro-copy"><p class="eyebrow">THE BACHELOR PARTY EDITION</p><h1>Mickael’s<br>last <em>swipe.</em></h1><p class="intro-lede">You know the guys.<br>But do you know your type?</p><div class="intro-rules"><p><span>1</span> Swipe left to pass. Right to match.</p><p><span>2</span> Defend your taste. Guess the guy.</p><p><span>3</span> Reveal. Laugh. Repeat.</p></div><button id="deal" class="primary deal">Deal the profiles ${heart}</button><p class="table-note">${profiles.length} profiles · no timer · pizza encouraged</p></div><div class="intro-art" aria-hidden="true"><div class="intro-glow"></div><div class="preview-card preview-back"><img src="./assets/demo/portrait-03.svg" alt=""><div class="preview-caption">Clintina<small>Divorced imaginary friend</small></div></div><div class="preview-card preview-front"><img src="./assets/demo/portrait-01.svg" alt=""><span class="preview-demo">DEMO PROFILE</span><span class="preview-like">LIKE</span><div class="preview-caption">Nina<small>Retired child</small><span class="preview-hobby">Extra cheese</span></div></div><div class="match-bubble">${heart}<div>It’s a match!<small>YOU’VE GOT SOME EXPLAINING TO DO.</small></div></div></div></section><footer class="intro-footer"><span>ONE GROOM. ${profiles.length} FAMILIAR FACES.</span><span>Pass. Match. Guess.</span></footer>`;
     document.querySelector('#deal').addEventListener('click', start);
   }
   function start() {
@@ -49,11 +50,18 @@
   function showProfile() {
     phase = 'choosing'; revealed = false; gesture = null;
     const p = deck[index];
-    app.innerHTML = `<section class="game" aria-label="Swipe game"><div class="round-heading"><span>For Mickael <span class="for-you-heart" aria-hidden="true">♥</span></span><span>PROFILE <b>${index + 1}</b> / ${deck.length}</span></div><div class="progress" role="progressbar" aria-label="Profiles decided" aria-valuemin="0" aria-valuemax="${deck.length}" aria-valuenow="${results.length}"><span style="width:${results.length / deck.length * 100}%"></span></div><div class="card-stage"><div class="deck-feedback" aria-hidden="true"></div><article class="profile-card" id="card" tabindex="-1" aria-label="${esc(p.displayName)} profile">${photo(p, p.number)}<div class="portrait-shade"></div><div class="swipe-stamp" aria-hidden="true"></div><div class="profile-copy"><span class="profile-kicker">Here for the plot</span><h2>${esc(p.displayName)}</h2><p class="job">${esc(p.job)}</p><div class="hobbies">${p.hobbies.map(h => `<span>${esc(h)}</span>`).join('')}</div></div><div class="red-flag"><span>THE RED FLAG <span aria-hidden="true">⚑</span></span><p>${esc(p.redFlag)}</p></div></article></div><div class="decision-area" id="decision-area"><p class="play-prompt">Trust your gut. We’ll judge your taste.</p><div class="choice-buttons"><button class="pass-button" id="pass"><span class="action-orb">${cross}</span><span class="action-label">Pass</span></button><button class="match-button" id="match"><span class="action-orb">${heart}</span><span class="action-label">Match</span></button></div><p class="control-hint">Swipe the photo or tap your verdict.</p></div></section>`;
+    app.innerHTML = `<section class="game" aria-label="Swipe game"><div class="round-heading"><span>For Mickael <span class="for-you-heart" aria-hidden="true">♥</span></span><span>PROFILE <b>${index + 1}</b> / ${deck.length}</span></div><div class="progress" role="progressbar" aria-label="Profiles decided" aria-valuemin="0" aria-valuemax="${deck.length}" aria-valuenow="${results.length}"><span style="width:${results.length / deck.length * 100}%"></span></div><div class="card-stage"><div class="deck-feedback" aria-hidden="true"></div><article class="profile-card" id="card" tabindex="-1" aria-label="${esc(p.displayName)} profile">${photo(p, p.number)}<div class="portrait-shade"></div><div class="swipe-stamp" aria-hidden="true"></div><div class="profile-details" tabindex="0" role="region" aria-label="Profile bio and red flag"><div class="profile-copy"><span class="profile-kicker">Here for the plot</span><h2>${esc(p.displayName)}</h2><p class="job">${esc(p.job)}</p><div class="hobbies">${p.hobbies.map(h => `<span>${esc(h)}</span>`).join('')}</div>${p.bio ? `<p class="bio">${esc(p.bio)}</p>` : ''}</div><div class="red-flag"><span>THE RED FLAG <span aria-hidden="true">⚑</span></span><p>${esc(p.redFlag)}</p></div></div><span class="bio-scroll-hint" aria-hidden="true">Scroll to read more</span></article></div><div class="decision-area" id="decision-area"><p class="play-prompt">Trust your gut. We’ll judge your taste.</p><div class="choice-buttons"><button class="pass-button" id="pass"><span class="action-orb">${cross}</span><span class="action-label">Pass</span></button><button class="match-button" id="match"><span class="action-orb">${heart}</span><span class="action-label">Match</span></button></div><p class="control-hint">Swipe the photo or tap your verdict.</p></div></section>`;
     bindPhotos();
     document.querySelector('#pass').addEventListener('click', () => decide('pass'));
     document.querySelector('#match').addEventListener('click', () => decide('match'));
     const card = document.querySelector('#card');
+    const details = card.querySelector('.profile-details');
+    const updateBioHint = () => card.classList.toggle('bio-overflow', details.scrollHeight > details.clientHeight + 2 && details.scrollTop < details.scrollHeight - details.clientHeight - 8);
+    details.addEventListener('scroll', updateBioHint, {passive: true});
+    // Observe the connected card only; disconnect when moving to the next profile.
+    bioObserver?.disconnect();
+    bioObserver = new ResizeObserver(updateBioHint);
+    bioObserver.observe(details);
     card.addEventListener('pointerdown', pointerDown);
     card.addEventListener('pointermove', pointerMove);
     card.addEventListener('pointerup', pointerUp);
@@ -132,6 +140,7 @@
   }
   function recap() {
     phase = 'recap'; gesture = null;
+    bioObserver?.disconnect();
     const matches = results.filter(r => r.choice === 'match');
     const passes = results.filter(r => r.choice === 'pass');
     const group = (items, label, symbol) => `<section class="recap-group"><h3>${symbol} ${label} <span>${items.length}</span></h3>${items.length ? `<div class="recap-list">${items.map(r => `<article class="recap-item">${photo(r.profile, r.profile.number)}<div><h4>${esc(r.profile.displayName)}</h4><p>${r.revealed ? esc(r.profile.realName) : 'Identity not revealed'}</p></div><span class="recap-suit" aria-hidden="true">${symbol}</span></article>`).join('')}</div>` : `<p class="empty-group">${label === 'Matches' ? 'A tough crowd tonight.' : 'Everyone made the cut. Bold.'}</p>`}</section>`;

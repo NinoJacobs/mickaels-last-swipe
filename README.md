@@ -8,7 +8,7 @@ Open the published GitHub Pages address on one phone. Tap **Deal the profiles**.
 
 Cards follow your finger with rotation and LIKE/NOPE stamps. Short or cancelled drags spring back. A completed swipe flies out and returns the **same** profile for guessing; button and keyboard decisions use the same animation. Inputs lock immediately so each decision counts once. Reduced-motion preferences skip the animations.
 
-Each decision pauses on the current portrait. Mickael can defend his choice and guess the guy. Tap **Reveal who it is**, then **Next profile** when everyone is ready. Revealing is optional; unrevealed identities stay hidden in the recap. The recap groups matches and passes; **Play again** starts a new shuffled round.
+Each card includes the approved backstory under the fictional name, with the confession in its red flag. On smaller phones, scroll the bio area to read everything. Each decision pauses on the current portrait. Mickael can defend his choice and guess the guy. Tap **Reveal who it is**, then **Next profile** when everyone is ready. Revealing is optional; unrevealed identities stay hidden in the recap. The recap groups matches and passes; **Play again** starts a new shuffled round.
 
 ## Add your edited photos
 
@@ -16,16 +16,16 @@ The seven profiles have the supplied first names, with **illustrated demo portra
 
 | Reveal name | Photo file | Fictional profile |
 | --- | --- | --- |
-| Nino | `assets/profiles/01.jpg` | Bella Mozzarella |
-| Clint | `assets/profiles/03.jpg` | Ruby Roulette |
-| Tristan | `assets/profiles/04.jpg` | Sofia Sunday |
-| Haytham | `assets/profiles/05.jpg` | Lola Limelight |
-| Heinrich | `assets/profiles/06.jpg` | Jade Jackpot |
-| Leo | `assets/profiles/07.jpg` | Mia Midnight |
-| Adriaan | `assets/profiles/08.jpg` | Stella Spark |
+| Nino | `assets/profiles/01.jpg` | Nina |
+| Clint | `assets/profiles/03.jpg` | Clintina |
+| Tristan | `assets/profiles/04.jpg` | Tristina |
+| Haytham | `assets/profiles/05.jpg` | Hayley |
+| Heinrich | `assets/profiles/06.jpg` | Henrietta |
+| Leo | `assets/profiles/07.jpg` | Leona |
+| Adriaan | `assets/profiles/08.jpg` | Adriana |
 
 1. Put the edited photos at the paths above. Portrait-oriented images around 900 × 1200 pixels are ideal. Only include files intended to be public.
-2. Edit **`profiles.js`** to change `displayName`, `realName`, `job`, `hobbies` (a list), `redFlag`, or `photo`.
+2. Edit **`profiles.js`** to change `displayName`, `realName`, `job`, `hobbies` (a list), `bio`, `redFlag`, or `photo`.
 3. For different filenames or formats, change `photo`, for example to `./assets/profiles/01.webp`. Keep the `./` prefix and match capitalization exactly. Avoid embedding real names in the photo if Mickael should guess.
 4. Commit and push the photos and any data edits to `main`. Wait for the GitHub **pages build and deployment** run, then refresh. Missing images fall back to illustrations labelled **ILLUSTRATED DEMO**; a working photo removes its demo label.
 

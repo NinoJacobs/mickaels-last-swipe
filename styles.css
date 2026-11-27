@@ -194,3 +194,22 @@ body:has(.game) .masthead { padding-top: 13px; padding-bottom: 13px; }
   *, *:before, *:after { transition: none !important; scroll-behavior: auto !important; }
   .profile-card { will-change: auto; }
 }
+
+/* Longer party bios stay readable without pushing the swipe controls off screen. */
+.profile-details { position: absolute; bottom: 0; left: 0; right: 0; max-height: 64%; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #ffffff55 transparent; padding: 16px 21px 18px; background: linear-gradient(#090c10e8, #090c10fa); border-radius: 16px 16px 0 0; touch-action: pan-y; }
+.profile-details:focus-visible { outline: 2px solid #ff8399; outline-offset: -3px; }
+.profile-details .profile-copy { position: static; pointer-events: auto; }
+.profile-details .profile-kicker { display: none; }
+.profile-details .profile-copy h2 { font-size: 29px; margin-bottom: 6px; }
+.profile-details .job { margin-bottom: 10px; }
+.profile-details .bio { font-size: 16px; line-height: 1.4; color: #f0f0f2; margin: 13px 0; }
+.profile-details .red-flag { position: static; height: auto; padding: 11px 0 0; }
+.profile-details .red-flag p { line-height: 1.4; }
+.bio-scroll-hint { display: none; position: absolute; top: 50px; right: 13px; background: #111418dd; border: 1px solid #ffffff30; border-radius: 999px; padding: 5px 9px; font-size: 11px; pointer-events: none; }
+.bio-overflow .bio-scroll-hint { display: block; }
+@media (max-height: 740px) and (max-width: 700px) {
+  .profile-details { padding: 13px 18px 16px; max-height: 65%; }
+  .profile-details .profile-copy h2 { font-size: 27px; }
+}
+.profile-card:has(.profile-details) > .photo-wrap { bottom: 35%; }
+.profile-card:has(.profile-details) > .photo-wrap img { object-position: center 60%; }

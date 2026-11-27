@@ -3,80 +3,87 @@
 // Missing photos show a clearly labelled illustrated demo.
 window.SWIPE_PROFILES = [
   {
-    "displayName": "Bella Mozzarella",
+    "displayName": "Nina",
     "realName": "Nino",
-    "job": "Chief pizza officer",
+    "job": "Retired child",
     "hobbies": [
       "Extra cheese",
       "Late checkouts"
     ],
-    "redFlag": "Says “five minutes away” while still at home.",
-    "photo": "./assets/profiles/01.jpg"
+    "redFlag": "Prefers pooping at other people’s houses because home should be a place of peace.",
+    "photo": "./assets/profiles/01.jpg",
+    "bio": "Spent 18 years living rent-free and still talks about the glory days."
   },
   {
-    "displayName": "Ruby Roulette",
+    "displayName": "Clintina",
     "realName": "Clint",
-    "job": "Professional good influence",
+    "job": "Divorced imaginary friend",
     "hobbies": [
       "Karaoke",
       "Risky side quests"
     ],
-    "redFlag": "“One quick drink” is a six-hour commitment.",
-    "photo": "./assets/profiles/03.jpg"
+    "redFlag": "Brings her own Tupperware to a first date in case your meal looks better.",
+    "photo": "./assets/profiles/03.jpg",
+    "bio": "Needs somewhere to stay after a messy separation from a man who doesn’t exist."
   },
   {
-    "displayName": "Sofia Sunday",
+    "displayName": "Tristina",
     "realName": "Tristan",
-    "job": "Brunch operations manager",
+    "job": "Former gifted child",
     "hobbies": [
       "Padel",
       "Voice notes"
     ],
-    "redFlag": "Her “quick question” arrives in seven voice notes.",
-    "photo": "./assets/profiles/04.jpg"
+    "redFlag": "Can’t answer an email but can investigate your ex using a reflection in a spoon.",
+    "photo": "./assets/profiles/04.jpg",
+    "bio": "Was told she had potential in Grade 3 and has been taking a well-earned break ever since."
   },
   {
-    "displayName": "Lola Limelight",
+    "displayName": "Hayley",
     "realName": "Haytham",
-    "job": "Unsolicited DJ",
+    "job": "Unlicensed life coach",
     "hobbies": [
       "Dance floors",
       "Main character moments"
     ],
-    "redFlag": "Changes the song just before the best bit.",
-    "photo": "./assets/profiles/05.jpg"
+    "redFlag": "Currently banned from giving advice in three family WhatsApp groups.",
+    "photo": "./assets/profiles/05.jpg",
+    "bio": "Will fix your entire life while hers is actively on fire."
   },
   {
-    "displayName": "Jade Jackpot",
+    "displayName": "Henrietta",
     "realName": "Heinrich",
-    "job": "Spreadsheet socialite",
+    "job": "Former tooth fairy",
     "hobbies": [
       "Group trips",
       "Colour coding"
     ],
-    "redFlag": "Sends a calendar invite for a spontaneous night.",
-    "photo": "./assets/profiles/06.jpg"
+    "redFlag": "Sleeps with a boiled egg on her bedside table in case she wakes up hungry. It’s been there since Tuesday.",
+    "photo": "./assets/profiles/06.jpg",
+    "bio": "Left the industry over a cash-flow dispute."
   },
   {
-    "displayName": "Mia Midnight",
+    "displayName": "Leona",
     "realName": "Leo",
-    "job": "After-hours philosopher",
+    "job": "Part-time missing person",
     "hobbies": [
       "Stargazing",
       "Other people’s chips"
     ],
-    "redFlag": "Orders a salad. Eats all your chips.",
-    "photo": "./assets/profiles/07.jpg"
+    "redFlag": "Once left her own birthday early because she “didn’t know anyone there.”",
+    "photo": "./assets/profiles/07.jpg",
+    "bio": "Disappears at every party and returns holding food nobody remembers ordering."
   },
   {
-    "displayName": "Stella Spark",
+    "displayName": "Adriana",
     "realName": "Adriaan",
-    "job": "Vibes quality inspector",
+    "job": "Self-appointed neighbourhood detective",
     "hobbies": [
       "Sunsets",
       "Competitive board games"
     ],
-    "redFlag": "Says she’s not competitive. Keeps the score.",
-    "photo": "./assets/profiles/08.jpg"
+    "redFlag": "Once reported a suspicious man who turned out to be her own Uber Eats driver.",
+    "photo": "./assets/profiles/08.jpg",
+    "bio": "Knows who owns every car parked outside your house."
   }
 ];
