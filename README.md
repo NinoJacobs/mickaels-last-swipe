@@ -1,25 +1,37 @@
 # Mickael’s Last Swipe
 
-A mobile bachelor-party swipe game with an original green, cream and gold casino theme. Plain HTML, CSS and JavaScript. No install, backend, keys or build step.
+A mobile bachelor-party swipe game with a Tinder-inspired dark interface, full-portrait cards, coral gradients and circular Pass/Match controls. Plain HTML, CSS and JavaScript. No install, backend, keys or build step.
 
 ## Play
 
 Open the published GitHub Pages address on one phone. Tap **Deal the profiles**. Swipe the portrait left to pass or right to match; the labelled buttons and desktop left/right arrow keys work too. Every profile appears once per shuffled round.
 
-Each decision keeps the current portrait on screen. Mickael can defend his choice and guess the guy. Tap **Reveal who it is**, then **Next profile** when everyone is ready. Revealing is optional; unrevealed identities stay hidden in the recap. The recap groups matches and passes; **Play again** starts a new shuffled round.
+Cards follow your finger with rotation and LIKE/NOPE stamps. Short or cancelled drags spring back. A completed swipe flies out and returns the **same** profile for guessing; button and keyboard decisions use the same animation. Inputs lock immediately so each decision counts once. Reduced-motion preferences skip the animations.
 
-## Replace the demo cards
+Each decision pauses on the current portrait. Mickael can defend his choice and guess the guy. Tap **Reveal who it is**, then **Next profile** when everyone is ready. Revealing is optional; unrevealed identities stay hidden in the recap. The recap groups matches and passes; **Play again** starts a new shuffled round.
 
-The supplied eight cards are **illustrated demos**, not photos of your friends. Their real names are placeholders. To personalize:
+## Add your edited photos
 
-1. Put your edited photos in `assets/profiles/` as `01.jpg`, `02.jpg`, …, `08.jpg`. Use portrait-oriented images; roughly 900 × 1200 pixels is ideal. Only put files intended to be public in this repository.
-2. Edit **`profiles.js`**. Each entry has `displayName`, `realName`, `job`, `hobbies` (a list), `redFlag`, and `photo`. Replace `Demo player 1`, etc. with each guy’s actual first name. Adjust the fictional profiles as you like.
-3. If you use another file name or format, set that entry’s `photo` to, for example, `./assets/profiles/alex.webp`. Keep the `./` prefix and match capitalization exactly. Avoid putting real names in the photo itself if Mickael should guess.
-4. Commit and push both the photos and `profiles.js` to the default branch. Wait for the GitHub **pages build and deployment** run, then refresh the site. Missing images automatically fall back to local illustrations labelled **ILLUSTRATED DEMO**. A working photo automatically removes its demo label.
+The seven profiles have the supplied first names, with **illustrated demo portraits** until you add photos. The unnamed #2 entry is omitted.
 
-You can add or remove entries; the deal count, shuffle and recap adapt to the deck. Empty or invalid decks show an explanatory message.
+| Reveal name | Photo file | Fictional profile |
+| --- | --- | --- |
+| Nino | `assets/profiles/01.jpg` | Bella Mozzarella |
+| Clint | `assets/profiles/03.jpg` | Ruby Roulette |
+| Tristan | `assets/profiles/04.jpg` | Sofia Sunday |
+| Haytham | `assets/profiles/05.jpg` | Lola Limelight |
+| Heinrich | `assets/profiles/06.jpg` | Jade Jackpot |
+| Leo | `assets/profiles/07.jpg` | Mia Midnight |
+| Adriaan | `assets/profiles/08.jpg` | Stella Spark |
 
-`realName` is hidden in the game interface until Reveal. Since this is a public static website, names and images are accessible in the source; this is a party guessing mechanic, not access control. Rounds are held only in memory, so refreshing starts over. There are no analytics, external fonts or third-party image requests.
+1. Put the edited photos at the paths above. Portrait-oriented images around 900 × 1200 pixels are ideal. Only include files intended to be public.
+2. Edit **`profiles.js`** to change `displayName`, `realName`, `job`, `hobbies` (a list), `redFlag`, or `photo`.
+3. For different filenames or formats, change `photo`, for example to `./assets/profiles/01.webp`. Keep the `./` prefix and match capitalization exactly. Avoid embedding real names in the photo if Mickael should guess.
+4. Commit and push the photos and any data edits to `main`. Wait for the GitHub **pages build and deployment** run, then refresh. Missing images fall back to illustrations labelled **ILLUSTRATED DEMO**; a working photo removes its demo label.
+
+You can add or remove entries; the deal count, shuffle and recap adapt. Empty or invalid decks show an explanatory message.
+
+`realName` is hidden in the game interface until Reveal. Since this is a public static website, names and images are accessible in the source; this is a party guessing mechanic, not access control. Rounds are held only in memory, so refreshing starts over. No analytics, external fonts or third-party image requests.
 
 ## Local preview
 
@@ -33,8 +45,8 @@ Then open `http://localhost:8000/`. To check project-URL compatibility, serve th
 
 ## GitHub Pages
 
-In repository **Settings → Pages**, choose **Deploy from a branch**, the default branch, and **/ (root)**. All assets use relative paths. `.nojekyll` keeps this a plain static deployment. No build configuration or dependencies are needed.
+In repository **Settings → Pages**, choose **Deploy from a branch**, `main`, and **/ (root)**. All assets use relative paths. `.nojekyll` keeps this a plain static deployment. No build configuration or dependencies are needed.
 
 ## Verification
 
-Browser checks cover touch swipes in both directions, ignored short/vertical gestures, duplicate input locking, buttons, arrow keys, reveal, the manual Next pause, all eight unique profiles, recap, all-match/all-pass rounds, replay, fallback images, real-photo replacement, and controls fitting phone viewports from 375 × 667 to 430 × 932 and desktop. Test tools and screenshots are kept outside this public game repository.
+Browser checks cover touch swipes, short/vertical/cancelled gestures, drag tracking, spring-back and exit/return animations, duplicate input locking, buttons, arrow keys, reveal, manual Next, unique profiles, recap, all-match/all-pass rounds, replay, reduced motion, fallback images, real-photo replacement, and phone and desktop layouts. Test tools and screenshots remain outside this public game repository.

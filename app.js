@@ -6,6 +6,8 @@
   const profiles = Array.isArray(source) ? source.filter(p => p && ['displayName', 'realName', 'job', 'redFlag', 'photo'].every(k => typeof p[k] === 'string') && Array.isArray(p.hobbies) && p.hobbies.every(h => typeof h === 'string')) : [];
   const demoPhotos = new Set();
   let deck = [], results = [], index = 0, phase = 'intro', revealed = false, gesture = null;
+  let cardMotion = null;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const heart = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S3 14.7 3 8.5a4.5 4.5 0 0 1 9-1 4.5 4.5 0 0 1 9 1C21 14.7 12 20 12 20Z" fill="currentColor"/></svg>';
   const cross = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
@@ -30,7 +32,7 @@
   }
   function intro() {
     phase = 'intro';
-    app.innerHTML = `<section class="intro"><div class="intro-copy"><p class="eyebrow"><span aria-hidden="true">♠</span> THE BACHELOR PARTY EDITION</p><h1>Mickael’s<br>Last <em>Swipe.</em></h1><p class="intro-lede">One groom. A very familiar deck.<br>Some truly questionable chemistry.</p><div class="intro-rules"><p><span>01</span> Swipe left to pass. Right to match.</p><p><span>02</span> Defend your taste. Guess the guy.</p><p><span>03</span> Reveal. Laugh. Repeat.</p></div><button id="deal" class="primary deal">Deal the profiles <span aria-hidden="true">♠</span></button><p class="table-note">${profiles.length} profiles · no timer · pizza encouraged</p></div><div class="intro-art" aria-hidden="true"><div class="orbit"></div><div class="playing-card back-card"><span>Q <br>♦</span><img src="./assets/demo/portrait-03.svg" alt=""></div><div class="playing-card front-card"><span>Q <br>♥</span><img src="./assets/demo/portrait-01.svg" alt=""><div class="art-caption">A PERFECT MATCH?<small>YOU BE THE JUDGE.</small></div></div><div class="casino-chip">LAST<br><strong>SWIPE</strong><small>CLUB</small></div><span class="art-spark spark-one">✧</span><span class="art-spark spark-two">✦</span></div></section><footer class="intro-footer"><span>A LITTLE LUCK. A LOT TO EXPLAIN.</span><span aria-hidden="true">♣ &nbsp; ♦ &nbsp; ♥ &nbsp; ♠</span></footer>`;
+    app.innerHTML = `<section class="intro"><div class="intro-copy"><p class="eyebrow">THE BACHELOR PARTY EDITION</p><h1>Mickael’s<br>last <em>swipe.</em></h1><p class="intro-lede">You know the guys.<br>But do you know your type?</p><div class="intro-rules"><p><span>1</span> Swipe left to pass. Right to match.</p><p><span>2</span> Defend your taste. Guess the guy.</p><p><span>3</span> Reveal. Laugh. Repeat.</p></div><button id="deal" class="primary deal">Deal the profiles ${heart}</button><p class="table-note">${profiles.length} profiles · no timer · pizza encouraged</p></div><div class="intro-art" aria-hidden="true"><div class="intro-glow"></div><div class="preview-card preview-back"><img src="./assets/demo/portrait-03.svg" alt=""><div class="preview-caption">Ruby Roulette<small>Professional good influence</small></div></div><div class="preview-card preview-front"><img src="./assets/demo/portrait-01.svg" alt=""><span class="preview-demo">DEMO PROFILE</span><span class="preview-like">LIKE</span><div class="preview-caption">Bella Mozzarella<small>Chief pizza officer</small><span class="preview-hobby">Extra cheese</span></div></div><div class="match-bubble">${heart}<div>It’s a match!<small>YOU’VE GOT SOME EXPLAINING TO DO.</small></div></div></div></section><footer class="intro-footer"><span>ONE GROOM. ${profiles.length} FAMILIAR FACES.</span><span>Pass. Match. Guess.</span></footer>`;
     document.querySelector('#deal').addEventListener('click', start);
   }
   function start() {
@@ -47,7 +49,7 @@
   function showProfile() {
     phase = 'choosing'; revealed = false; gesture = null;
     const p = deck[index];
-    app.innerHTML = `<section class="game" aria-label="Swipe game"><div class="round-heading"><span>THE DECK <span aria-hidden="true">✦</span></span><span>PROFILE <b>${index + 1}</b> / ${deck.length}</span></div><div class="progress" role="progressbar" aria-label="Profiles decided" aria-valuemin="0" aria-valuemax="${deck.length}" aria-valuenow="${results.length}"><span style="width:${results.length / deck.length * 100}%"></span></div><article class="profile-card" id="card" tabindex="-1" aria-label="${esc(p.displayName)} profile">${photo(p, p.number)}<div class="portrait-shade"></div><div class="swipe-stamp" aria-hidden="true"></div><div class="profile-copy"><span class="profile-kicker">TONIGHT’S WILD CARD</span><h2>${esc(p.displayName)}</h2><p class="job">${esc(p.job)}</p><div class="hobbies">${p.hobbies.map(h => `<span>${esc(h)}</span>`).join('')}</div></div><div class="red-flag"><span>THE RED FLAG <span aria-hidden="true">⚑</span></span><p>${esc(p.redFlag)}</p></div></article><div class="decision-area" id="decision-area"><p class="play-prompt">Trust your gut. We’ll judge your taste.</p><div class="choice-buttons"><button class="pass-button" id="pass">${cross} Pass <kbd>←</kbd></button><button class="match-button" id="match">${heart} Match <kbd>→</kbd></button></div><p class="control-hint">Swipe the photo or tap your verdict.</p></div></section>`;
+    app.innerHTML = `<section class="game" aria-label="Swipe game"><div class="round-heading"><span>For Mickael <span class="for-you-heart" aria-hidden="true">♥</span></span><span>PROFILE <b>${index + 1}</b> / ${deck.length}</span></div><div class="progress" role="progressbar" aria-label="Profiles decided" aria-valuemin="0" aria-valuemax="${deck.length}" aria-valuenow="${results.length}"><span style="width:${results.length / deck.length * 100}%"></span></div><div class="card-stage"><div class="deck-feedback" aria-hidden="true"></div><article class="profile-card" id="card" tabindex="-1" aria-label="${esc(p.displayName)} profile">${photo(p, p.number)}<div class="portrait-shade"></div><div class="swipe-stamp" aria-hidden="true"></div><div class="profile-copy"><span class="profile-kicker">Here for the plot</span><h2>${esc(p.displayName)}</h2><p class="job">${esc(p.job)}</p><div class="hobbies">${p.hobbies.map(h => `<span>${esc(h)}</span>`).join('')}</div></div><div class="red-flag"><span>THE RED FLAG <span aria-hidden="true">⚑</span></span><p>${esc(p.redFlag)}</p></div></article></div><div class="decision-area" id="decision-area"><p class="play-prompt">Trust your gut. We’ll judge your taste.</p><div class="choice-buttons"><button class="pass-button" id="pass"><span class="action-orb">${cross}</span><span class="action-label">Pass</span></button><button class="match-button" id="match"><span class="action-orb">${heart}</span><span class="action-label">Match</span></button></div><p class="control-hint">Swipe the photo or tap your verdict.</p></div></section>`;
     bindPhotos();
     document.querySelector('#pass').addEventListener('click', () => decide('pass'));
     document.querySelector('#match').addEventListener('click', () => decide('match'));
@@ -57,24 +59,59 @@
     card.addEventListener('pointerup', pointerUp);
     card.addEventListener('pointercancel', cancelGesture);
     card.addEventListener('lostpointercapture', cancelGesture);
+    if (!reducedMotion.matches) {
+      cardMotion = card.animate([
+        {transform: 'translate3d(0, 24px, 0) scale(.96)', opacity: 0},
+        {transform: 'translate3d(0, 0, 0) scale(1)', opacity: 1}
+      ], {duration: 400, easing: 'cubic-bezier(.16, 1, .3, 1)'});
+    }
     if (index > 0) card.focus({preventScroll: true});
   }
-  function decide(choice) {
+  async function decide(choice) {
     if (phase !== 'choosing') return;
     // Lock before touching the DOM: duplicate taps, keys, or pointer events cannot score twice.
-    phase = 'decided'; gesture = null;
+    phase = 'animating'; gesture = null;
     results.push({profile: deck[index], choice, revealed: false});
     const card = document.querySelector('#card');
+    const fromTransform = card.style.transform || 'translate3d(0, 0, 0) rotate(0deg)';
+    cardMotion?.cancel();
     card.style.transform = ''; card.classList.remove('dragging');
+    card.querySelector('.swipe-stamp').style.opacity = '';
+    card.closest('.game').classList.remove('lean-pass', 'lean-match');
     const stamp = card.querySelector('.swipe-stamp');
-    stamp.textContent = choice === 'match' ? 'MATCH' : 'PASS';
+    stamp.textContent = choice === 'match' ? 'LIKE' : 'NOPE';
     stamp.className = `swipe-stamp fixed ${choice}`;
     const progress = document.querySelector('.progress');
     progress.setAttribute('aria-valuenow', results.length);
     progress.firstElementChild.style.width = `${results.length / deck.length * 100}%`;
-    document.querySelector('#decision-area').innerHTML = `<p class="play-prompt verdict">${choice === 'match' ? 'A match! Explain yourself, Mickael.' : 'A pass. Their loss… probably.'}</p><p class="guess-prompt" id="identity">Who’s behind the glow-up? Take a guess.</p><div class="reveal-actions"><button class="reveal-button" id="reveal">Reveal who it is</button><button class="next-button" id="next">Next profile</button></div>`;
+    document.querySelector('#decision-area').innerHTML = `<p class="play-prompt verdict">${choice === 'match' ? 'A match! Explain yourself, Mickael.' : 'A pass. Their loss… probably.'}</p><p class="guess-prompt" id="identity">Who’s behind the glow-up? Take a guess.</p><div class="reveal-actions"><button class="reveal-button" id="reveal" disabled>Reveal who it is</button><button class="next-button" id="next" disabled>Next profile</button></div>`;
     document.querySelector('#reveal').addEventListener('click', reveal);
     document.querySelector('#next').addEventListener('click', next);
+    const feedback = document.querySelector('.deck-feedback');
+    feedback.className = `deck-feedback active ${choice}`;
+    feedback.innerHTML = `${choice === 'match' ? heart : cross}<span>${choice === 'match' ? 'It’s a match!' : 'Not your type.'}</span><small>Now, who’s behind the profile?</small>`;
+    // Commit once, animate the verdict, then return this same profile for the party reveal.
+    if (!reducedMotion.matches) {
+      const direction = choice === 'match' ? 1 : -1;
+      const distance = Math.max(window.innerWidth, 650);
+      cardMotion = card.animate([
+        {transform: fromTransform, opacity: 1},
+        {transform: `translate3d(${direction * distance}px, -45px, 0) rotate(${direction * 26}deg)`, opacity: 0}
+      ], {duration: 290, easing: 'cubic-bezier(.32, .05, .68, .35)', fill: 'forwards'});
+      await cardMotion.finished.catch(() => {});
+      if (!card.isConnected) return;
+      cardMotion.cancel();
+      cardMotion = card.animate([
+        {transform: 'translate3d(0, 20px, 0) scale(.94)', opacity: 0},
+        {transform: 'translate3d(0, 0, 0) scale(1)', opacity: 1}
+      ], {duration: 340, easing: 'cubic-bezier(.16, 1, .3, 1)'});
+      await cardMotion.finished.catch(() => {});
+    }
+    if (!card.isConnected) return;
+    feedback.classList.remove('active');
+    phase = 'decided';
+    document.querySelector('#reveal').disabled = false;
+    document.querySelector('#next').disabled = false;
     document.querySelector('#reveal').focus({preventScroll: true});
     announce(`${choice === 'match' ? 'Match' : 'Pass'} recorded. Guess who it is, then reveal or move to the next profile.`);
   }
@@ -98,7 +135,7 @@
     const matches = results.filter(r => r.choice === 'match');
     const passes = results.filter(r => r.choice === 'pass');
     const group = (items, label, symbol) => `<section class="recap-group"><h3>${symbol} ${label} <span>${items.length}</span></h3>${items.length ? `<div class="recap-list">${items.map(r => `<article class="recap-item">${photo(r.profile, r.profile.number)}<div><h4>${esc(r.profile.displayName)}</h4><p>${r.revealed ? esc(r.profile.realName) : 'Identity not revealed'}</p></div><span class="recap-suit" aria-hidden="true">${symbol}</span></article>`).join('')}</div>` : `<p class="empty-group">${label === 'Matches' ? 'A tough crowd tonight.' : 'Everyone made the cut. Bold.'}</p>`}</section>`;
-    app.innerHTML = `<section class="recap"><p class="eyebrow">THE CARDS ARE ON THE TABLE</p><h1>A night of<br><em>bold choices.</em></h1><p class="recap-lede">${matches.length} ${matches.length === 1 ? 'match' : 'matches'}. ${passes.length} ${passes.length === 1 ? 'pass' : 'passes'}. Plenty to explain.</p><div class="recap-groups">${group(matches, 'Matches', '♥')}${group(passes, 'Passes', '♠')}</div><div class="recap-bottom"><p>“Kim told us not to have too much fun.”</p><button class="primary" id="replay">Play again <span aria-hidden="true">♠</span></button><span class="table-note">New shuffle. Same questionable taste.</span></div></section>`;
+    app.innerHTML = `<section class="recap"><p class="eyebrow">THE RESULTS ARE IN</p><h1>A night of<br><em>bold choices.</em></h1><p class="recap-lede">${matches.length} ${matches.length === 1 ? 'match' : 'matches'}. ${passes.length} ${passes.length === 1 ? 'pass' : 'passes'}. Plenty to explain.</p><div class="recap-groups">${group(matches, 'Matches', '♥')}${group(passes, 'Passes', '×')}</div><div class="recap-bottom"><p>“Kim told us not to have too much fun.”</p><button class="primary" id="replay">Play again ${heart}</button><span class="table-note">New shuffle. Same questionable taste.</span></div></section>`;
     bindPhotos();
     document.querySelector('#replay').addEventListener('click', start);
     document.querySelector('#replay').focus({preventScroll: true});
@@ -107,6 +144,7 @@
   }
   function pointerDown(event) {
     if (phase !== 'choosing' || !event.isPrimary || event.button !== 0 || gesture) return;
+    cardMotion?.cancel();
     gesture = {id: event.pointerId, x: event.clientX, y: event.clientY};
     event.currentTarget.setPointerCapture(event.pointerId);
   }
@@ -114,28 +152,44 @@
     if (!gesture || gesture.id !== event.pointerId || phase !== 'choosing') return;
     const dx = event.clientX - gesture.x, dy = event.clientY - gesture.y;
     const card = event.currentTarget;
-    if (Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy)) {
+    if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) {
       card.classList.add('dragging');
-      card.style.transform = `translateX(${Math.max(-110, Math.min(110, dx)) * 0.45}px) rotate(${Math.max(-6, Math.min(6, dx / 25))}deg)`;
+      const rotation = Math.max(-20, Math.min(20, dx * .065));
+      // Follow the finger directly instead of clamping the card to a tiny wobble.
+      card.style.transform = `translate3d(${dx}px, ${dy * .2}px, 0) rotate(${rotation}deg)`;
       const stamp = card.querySelector('.swipe-stamp');
-      stamp.textContent = dx > 0 ? 'MATCH' : 'PASS';
+      stamp.textContent = dx > 0 ? 'LIKE' : 'NOPE';
       stamp.className = `swipe-stamp ${dx > 0 ? 'match' : 'pass'}`;
-      stamp.style.opacity = Math.min(1, Math.abs(dx) / 85);
+      stamp.style.opacity = Math.min(1, Math.abs(dx) / 90);
+      const game = card.closest('.game');
+      game.classList.toggle('lean-match', dx > 25);
+      game.classList.toggle('lean-pass', dx < -25);
     }
   }
   function pointerUp(event) {
     if (!gesture || gesture.id !== event.pointerId) return;
     const dx = event.clientX - gesture.x, dy = event.clientY - gesture.y;
-    cancelGesture();
-    if (Math.abs(dx) >= 65 && Math.abs(dx) > Math.abs(dy) * 1.3) decide(dx > 0 ? 'match' : 'pass');
+    gesture = null;
+    if (Math.abs(dx) >= 65 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+      decide(dx > 0 ? 'match' : 'pass');
+    } else cancelGesture();
   }
   function cancelGesture() {
     gesture = null;
     const card = document.querySelector('#card');
     if (!card || phase !== 'choosing') return;
+    const fromTransform = card.style.transform;
     card.classList.remove('dragging'); card.style.transform = '';
     card.querySelector('.swipe-stamp').style.opacity = '';
     card.querySelector('.swipe-stamp').className = 'swipe-stamp';
+    card.closest('.game').classList.remove('lean-pass', 'lean-match');
+    if (fromTransform && !reducedMotion.matches) {
+      cardMotion?.cancel();
+      cardMotion = card.animate([
+        {transform: fromTransform},
+        {transform: 'translate3d(0, 0, 0) rotate(0deg)'}
+      ], {duration: 440, easing: 'cubic-bezier(.2, 1.5, .4, 1)'});
+    }
   }
   document.addEventListener('keydown', event => {
     if (event.repeat || event.altKey || event.ctrlKey || event.metaKey || /INPUT|TEXTAREA|SELECT/.test(event.target.tagName)) return;
