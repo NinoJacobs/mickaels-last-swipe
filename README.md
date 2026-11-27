@@ -12,17 +12,17 @@ Each card starts with just the portrait and fictional name. Tap **View bio** or 
 
 ## Add your edited photos
 
-The seven profiles have the supplied first names, with **illustrated demo portraits** until you add photos. The unnamed #2 entry is omitted.
+The seven profiles use your supplied edited portraits, mapped to the names below. The unnamed #2 entry is omitted.
 
 | Reveal name | Photo file | Fictional profile |
 | --- | --- | --- |
-| Nino | `assets/profiles/01.jpg` | Nina |
-| Clint | `assets/profiles/03.jpg` | Clintina |
-| Tristan | `assets/profiles/04.jpg` | Tristina |
-| Haytham | `assets/profiles/05.jpg` | Hayley |
-| Heinrich | `assets/profiles/06.jpg` | Henrietta |
-| Leo | `assets/profiles/07.jpg` | Leona |
-| Adriaan | `assets/profiles/08.jpg` | Adriana |
+| Nino | `assets/profiles/01.webp` | Nina |
+| Clint | `assets/profiles/03.webp` | Clintina |
+| Tristan | `assets/profiles/04.webp` | Tristina |
+| Haytham | `assets/profiles/05.webp` | Hayley |
+| Heinrich | `assets/profiles/06.webp` | Henrietta |
+| Leo | `assets/profiles/07.webp` | Leona |
+| Adriaan | `assets/profiles/08.webp` | Adriana |
 
 1. Put the edited photos at the paths above. Portrait-oriented images around 900 × 1200 pixels are ideal. Only include files intended to be public.
 2. Edit **`profiles.js`** to change `displayName`, `realName`, `job`, `hobbies` (a list), `bio`, `redFlag`, or `photo`.
