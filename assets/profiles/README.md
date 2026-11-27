@@ -1,0 +1,1 @@
+Place the edited portraits here as 01.jpg through 08.jpg, or change each `photo` path in ../../profiles.js. File names are case-sensitive on GitHub Pages. Use only photos intended for the public game. Missing files show labelled demo illustrations automatically.
