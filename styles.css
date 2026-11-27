@@ -225,3 +225,9 @@ body:has(.game) .masthead { padding-top: 13px; padding-bottom: 13px; }
   .profile-summary h2 { font-size: 30px; }
   .profile-details .profile-copy h2 { font-size: 27px; }
 }
+
+/* The home screen never previews a player's photo or identity. */
+.mystery-card { display: grid; place-items: center; background: radial-gradient(circle at 50% 35%, #ff44581d, transparent 65%), repeating-linear-gradient(135deg, #ffffff02 0 1px, transparent 1px 18px), #22262e; }
+.mystery-mark { position: relative; z-index: 1; margin-bottom: 50px; font-size: 175px; line-height: 1; font-weight: 800; color: #ff617a; text-shadow: 0 8px 40px #ff44582a; }
+.preview-back .mystery-mark { color: #9f8eff; }
+@media (max-width: 700px) { .mystery-mark { font-size: 95px; margin-bottom: 30px; } }
