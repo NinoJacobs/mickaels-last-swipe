@@ -195,8 +195,19 @@ body:has(.game) .masthead { padding-top: 13px; padding-bottom: 13px; }
   .profile-card { will-change: auto; }
 }
 
-/* Longer party bios stay readable without pushing the swipe controls off screen. */
-.profile-details { position: absolute; bottom: 0; left: 0; right: 0; max-height: 64%; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #ffffff55 transparent; padding: 16px 21px 18px; background: linear-gradient(#090c10e8, #090c10fa); border-radius: 16px 16px 0 0; touch-action: pan-y; }
+/* Details are tucked away until the portrait or View bio is tapped. */
+.profile-card > .photo-wrap { inset: 0; }
+.profile-summary { position: absolute; bottom: 22px; left: 21px; right: 21px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.profile-summary h2 { margin: 0; font-size: 34px; font-weight: 800; letter-spacing: -.8px; color: white; text-shadow: 0 2px 12px #0006; }
+.view-bio { min-height: 46px; flex-shrink: 0; padding: 0 13px; border: 1px solid #ffffff66; background: #111418a6; color: white; font-size: 14px; }
+.view-bio span { font-size: 19px; margin-left: 5px; }
+.bio-sheet { position: absolute; z-index: 3; bottom: 0; left: 0; right: 0; max-height: 85%; display: flex; flex-direction: column; border-radius: 20px 20px 0 0; background: #13171c; box-shadow: 0 -12px 40px #0006; border-top: 1px solid #ffffff25; cursor: default; }
+.bio-sheet-header { display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; padding: 8px 14px 0 21px; }
+.bio-sheet-header > span { color: var(--muted); font-size: 13px; font-weight: 650; }
+.close-bio { display: grid; place-items: center; width: 44px; min-height: 44px; border-radius: 50%; background: transparent; color: white; }
+.close-bio:hover { background: #ffffff12; }
+.close-bio svg { width: 22px; height: 22px; }
+.profile-details { position: relative; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #ffffff55 transparent; padding: 6px 21px 20px; touch-action: pan-y; }
 .profile-details:focus-visible { outline: 2px solid #ff8399; outline-offset: -3px; }
 .profile-details .profile-copy { position: static; pointer-events: auto; }
 .profile-details .profile-kicker { display: none; }
@@ -205,11 +216,12 @@ body:has(.game) .masthead { padding-top: 13px; padding-bottom: 13px; }
 .profile-details .bio { font-size: 16px; line-height: 1.4; color: #f0f0f2; margin: 13px 0; }
 .profile-details .red-flag { position: static; height: auto; padding: 11px 0 0; }
 .profile-details .red-flag p { line-height: 1.4; }
-.bio-scroll-hint { display: none; position: absolute; top: 50px; right: 13px; background: #111418dd; border: 1px solid #ffffff30; border-radius: 999px; padding: 5px 9px; font-size: 11px; pointer-events: none; }
+.bio-scroll-hint { display: none; flex-shrink: 0; padding: 7px; text-align: center; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
 .bio-overflow .bio-scroll-hint { display: block; }
+.bio-open { cursor: default; }
 @media (max-height: 740px) and (max-width: 700px) {
-  .profile-details { padding: 13px 18px 16px; max-height: 65%; }
+  .profile-details { padding: 6px 18px 16px; }
+  .profile-summary { bottom: 18px; left: 18px; right: 18px; }
+  .profile-summary h2 { font-size: 30px; }
   .profile-details .profile-copy h2 { font-size: 27px; }
 }
-.profile-card:has(.profile-details) > .photo-wrap { bottom: 35%; }
-.profile-card:has(.profile-details) > .photo-wrap img { object-position: center 60%; }

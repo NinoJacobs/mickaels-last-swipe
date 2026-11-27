@@ -8,7 +8,7 @@ Open the published GitHub Pages address on one phone. Tap **Deal the profiles**.
 
 Cards follow your finger with rotation and LIKE/NOPE stamps. Short or cancelled drags spring back. A completed swipe flies out and returns the **same** profile for guessing; button and keyboard decisions use the same animation. Inputs lock immediately so each decision counts once. Reduced-motion preferences skip the animations.
 
-Each card includes the approved backstory under the fictional name, with the confession in its red flag. On smaller phones, scroll the bio area to read everything. Each decision pauses on the current portrait. Mickael can defend his choice and guess the guy. Tap **Reveal who it is**, then **Next profile** when everyone is ready. Revealing is optional; unrevealed identities stay hidden in the recap. The recap groups matches and passes; **Play again** starts a new shuffled round.
+Each card starts with just the portrait and fictional name. Tap **View bio** or the portrait to slide up the job, hobbies, backstory and red flag. Close with the X button or Escape. On smaller phones, scroll inside the panel to read everything. Opening or scrolling the panel never records a swipe. Each decision pauses on the current portrait. Mickael can defend his choice and guess the guy. Tap **Reveal who it is**, then **Next profile** when everyone is ready. Revealing is optional; unrevealed identities stay hidden in the recap. The recap groups matches and passes; **Play again** starts a new shuffled round.
 
 ## Add your edited photos
 

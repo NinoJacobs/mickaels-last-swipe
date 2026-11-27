@@ -8,6 +8,8 @@
   let deck = [], results = [], index = 0, phase = 'intro', revealed = false, gesture = null;
   let cardMotion = null;
   let bioObserver = null;
+  let closeBio = null;
+  let suppressCardTapUntil = 0;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const heart = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S3 14.7 3 8.5a4.5 4.5 0 0 1 9-1 4.5 4.5 0 0 1 9 1C21 14.7 12 20 12 20Z" fill="currentColor"/></svg>';
@@ -50,14 +52,63 @@
   function showProfile() {
     phase = 'choosing'; revealed = false; gesture = null;
     const p = deck[index];
-    app.innerHTML = `<section class="game" aria-label="Swipe game"><div class="round-heading"><span>For Mickael <span class="for-you-heart" aria-hidden="true">♥</span></span><span>PROFILE <b>${index + 1}</b> / ${deck.length}</span></div><div class="progress" role="progressbar" aria-label="Profiles decided" aria-valuemin="0" aria-valuemax="${deck.length}" aria-valuenow="${results.length}"><span style="width:${results.length / deck.length * 100}%"></span></div><div class="card-stage"><div class="deck-feedback" aria-hidden="true"></div><article class="profile-card" id="card" tabindex="-1" aria-label="${esc(p.displayName)} profile">${photo(p, p.number)}<div class="portrait-shade"></div><div class="swipe-stamp" aria-hidden="true"></div><div class="profile-details" tabindex="0" role="region" aria-label="Profile bio and red flag"><div class="profile-copy"><span class="profile-kicker">Here for the plot</span><h2>${esc(p.displayName)}</h2><p class="job">${esc(p.job)}</p><div class="hobbies">${p.hobbies.map(h => `<span>${esc(h)}</span>`).join('')}</div>${p.bio ? `<p class="bio">${esc(p.bio)}</p>` : ''}</div><div class="red-flag"><span>THE RED FLAG <span aria-hidden="true">⚑</span></span><p>${esc(p.redFlag)}</p></div></div><span class="bio-scroll-hint" aria-hidden="true">Scroll to read more</span></article></div><div class="decision-area" id="decision-area"><p class="play-prompt">Trust your gut. We’ll judge your taste.</p><div class="choice-buttons"><button class="pass-button" id="pass"><span class="action-orb">${cross}</span><span class="action-label">Pass</span></button><button class="match-button" id="match"><span class="action-orb">${heart}</span><span class="action-label">Match</span></button></div><p class="control-hint">Swipe the photo or tap your verdict.</p></div></section>`;
+    app.innerHTML = `<section class="game" aria-label="Swipe game"><div class="round-heading"><span>For Mickael <span class="for-you-heart" aria-hidden="true">♥</span></span><span>PROFILE <b>${index + 1}</b> / ${deck.length}</span></div><div class="progress" role="progressbar" aria-label="Profiles decided" aria-valuemin="0" aria-valuemax="${deck.length}" aria-valuenow="${results.length}"><span style="width:${results.length / deck.length * 100}%"></span></div><div class="card-stage"><div class="deck-feedback" aria-hidden="true"></div><article class="profile-card" id="card" tabindex="-1" aria-label="${esc(p.displayName)} profile">${photo(p, p.number)}<div class="portrait-shade"></div><div class="swipe-stamp" aria-hidden="true"></div><div class="profile-summary"><h2>${esc(p.displayName)}</h2><button id="view-bio" class="view-bio" aria-expanded="false" aria-controls="bio-sheet">View bio <span aria-hidden="true">ⓘ</span></button></div><section id="bio-sheet" class="bio-sheet" aria-label="Profile details" hidden inert><header class="bio-sheet-header"><span>About her</span><button id="close-bio" class="close-bio" aria-label="Close bio">${cross}</button></header><div class="profile-details" tabindex="0" role="region" aria-label="Profile bio and red flag"><div class="profile-copy"><span class="profile-kicker">Here for the plot</span><h2>${esc(p.displayName)}</h2><p class="job">${esc(p.job)}</p><div class="hobbies">${p.hobbies.map(h => `<span>${esc(h)}</span>`).join('')}</div>${p.bio ? `<p class="bio">${esc(p.bio)}</p>` : ''}</div><div class="red-flag"><span>THE RED FLAG <span aria-hidden="true">⚑</span></span><p>${esc(p.redFlag)}</p></div></div><span class="bio-scroll-hint" aria-hidden="true">Scroll to read more</span></section></article></div><div class="decision-area" id="decision-area"><p class="play-prompt">Trust your gut. We’ll judge your taste.</p><div class="choice-buttons"><button class="pass-button" id="pass"><span class="action-orb">${cross}</span><span class="action-label">Pass</span></button><button class="match-button" id="match"><span class="action-orb">${heart}</span><span class="action-label">Match</span></button></div><p class="control-hint">Swipe the photo or tap your verdict.</p></div></section>`;
     bindPhotos();
     document.querySelector('#pass').addEventListener('click', () => decide('pass'));
     document.querySelector('#match').addEventListener('click', () => decide('match'));
     const card = document.querySelector('#card');
     const details = card.querySelector('.profile-details');
-    const updateBioHint = () => card.classList.toggle('bio-overflow', details.scrollHeight > details.clientHeight + 2 && details.scrollTop < details.scrollHeight - details.clientHeight - 8);
+    const updateBioHint = () => card.classList.toggle('bio-overflow', card.classList.contains('bio-open') && details.scrollHeight > details.clientHeight + 2 && details.scrollTop < details.scrollHeight - details.clientHeight - 8);
     details.addEventListener('scroll', updateBioHint, {passive: true});
+    const sheet = card.querySelector('#bio-sheet');
+    const viewBio = card.querySelector('#view-bio');
+    const closeButton = card.querySelector('#close-bio');
+    let bioMotion = null;
+    function setBioOpen(open, animate = true) {
+      if (open && phase === 'animating') return;
+      bioMotion?.cancel();
+      viewBio.setAttribute('aria-expanded', String(open));
+      card.classList.toggle('bio-open', open);
+      sheet.inert = !open;
+      if (open) {
+        sheet.hidden = false;
+        details.scrollTop = 0;
+        updateBioHint();
+        closeButton.focus({preventScroll: true});
+        if (animate && !reducedMotion.matches) {
+          bioMotion = sheet.animate([
+            {transform: 'translateY(100%)', opacity: .4},
+            {transform: 'translateY(0)', opacity: 1}
+          ], {duration: 360, easing: 'cubic-bezier(.16, 1, .3, 1)'});
+        }
+      } else {
+        if (sheet.contains(document.activeElement)) viewBio.focus({preventScroll: true});
+        card.classList.remove('bio-overflow');
+        if (animate && !reducedMotion.matches && !sheet.hidden) {
+          const closing = sheet.animate([
+            {transform: 'translateY(0)', opacity: 1},
+            {transform: 'translateY(100%)', opacity: .4}
+          ], {duration: 220, easing: 'cubic-bezier(.4, 0, 1, 1)'});
+          bioMotion = closing;
+          closing.finished.then(() => {
+            if (viewBio.getAttribute('aria-expanded') === 'false') sheet.hidden = true;
+          }).catch(() => {});
+        } else sheet.hidden = true;
+      }
+    }
+    closeBio = () => setBioOpen(false, false);
+    viewBio.addEventListener('click', () => setBioOpen(viewBio.getAttribute('aria-expanded') !== 'true'));
+    closeButton.addEventListener('click', () => setBioOpen(false));
+    card.addEventListener('click', event => {
+      if (event.target.closest('button, .bio-sheet') || performance.now() < suppressCardTapUntil || phase === 'animating') return;
+      setBioOpen(viewBio.getAttribute('aria-expanded') !== 'true');
+    });
+    card.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !sheet.hidden) {
+        event.preventDefault();
+        setBioOpen(false);
+      }
+    });
     // Observe the connected card only; disconnect when moving to the next profile.
     bioObserver?.disconnect();
     bioObserver = new ResizeObserver(updateBioHint);
@@ -79,6 +130,7 @@
     if (phase !== 'choosing') return;
     // Lock before touching the DOM: duplicate taps, keys, or pointer events cannot score twice.
     phase = 'animating'; gesture = null;
+    closeBio?.();
     results.push({profile: deck[index], choice, revealed: false});
     const card = document.querySelector('#card');
     const fromTransform = card.style.transform || 'translate3d(0, 0, 0) rotate(0deg)';
@@ -152,7 +204,7 @@
     announce(`Round complete. ${matches.length} matches and ${passes.length} passes.`);
   }
   function pointerDown(event) {
-    if (phase !== 'choosing' || !event.isPrimary || event.button !== 0 || gesture) return;
+    if (phase !== 'choosing' || !event.isPrimary || event.button !== 0 || gesture || event.target.closest('button, .bio-sheet') || event.currentTarget.classList.contains('bio-open')) return;
     cardMotion?.cancel();
     gesture = {id: event.pointerId, x: event.clientX, y: event.clientY};
     event.currentTarget.setPointerCapture(event.pointerId);
@@ -179,11 +231,13 @@
     if (!gesture || gesture.id !== event.pointerId) return;
     const dx = event.clientX - gesture.x, dy = event.clientY - gesture.y;
     gesture = null;
+    if (Math.abs(dx) > 8 || Math.abs(dy) > 8) suppressCardTapUntil = performance.now() + 350;
     if (Math.abs(dx) >= 65 && Math.abs(dx) > Math.abs(dy) * 1.3) {
       decide(dx > 0 ? 'match' : 'pass');
     } else cancelGesture();
   }
   function cancelGesture() {
+    if (gesture) suppressCardTapUntil = performance.now() + 350;
     gesture = null;
     const card = document.querySelector('#card');
     if (!card || phase !== 'choosing') return;
@@ -202,6 +256,7 @@
   }
   document.addEventListener('keydown', event => {
     if (event.repeat || event.altKey || event.ctrlKey || event.metaKey || /INPUT|TEXTAREA|SELECT/.test(event.target.tagName)) return;
+    if (document.querySelector('#card.bio-open')) return;
     if (phase === 'choosing' && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) {
       event.preventDefault(); decide(event.key === 'ArrowRight' ? 'match' : 'pass');
     }
