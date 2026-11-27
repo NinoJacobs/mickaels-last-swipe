@@ -8,7 +8,7 @@ Open the published GitHub Pages address on one phone. Tap **Deal the profiles**.
 
 Cards follow your finger with rotation and LIKE/NOPE stamps. Short or cancelled drags spring back. A completed swipe flies out and returns the **same** profile for guessing; button and keyboard decisions use the same animation. Inputs lock immediately so each decision counts once. Reduced-motion preferences skip the animations.
 
-Each card starts with just the portrait and fictional name. Tap **View bio** or the portrait to slide up the job, hobbies, backstory and red flag. Close with the X button or Escape. On smaller phones, scroll inside the panel to read everything. Opening or scrolling the panel never records a swipe. Each decision pauses on the current portrait. Mickael can defend his choice and guess the guy. Tap **Reveal who it is**, then **Next profile** when everyone is ready. Revealing is optional; unrevealed identities stay hidden in the recap. The recap groups matches and passes; **Play again** starts a new shuffled round.
+Each card starts with just the portrait and fictional name. Tap **View bio** or the portrait to slide up the job, hobbies, backstory and red flag. Close with the X button or Escape. On smaller phones, scroll inside the panel to read everything. Opening or scrolling the panel never records a swipe. Each decision pauses on the current portrait. **Reveal who it is** shows the real first name and original photo; **Show edited photo** lets you compare the two. Original photos live in `assets/originals/`, use the same numbered filenames as the edited photos, and are not requested before Reveal. Mickael can defend his choice and guess the guy. Tap **Reveal who it is**, then **Next profile** when everyone is ready. Revealing is optional; unrevealed identities stay hidden in the recap. The recap groups matches and passes; **Play again** starts a new shuffled round.
 
 ## Add your edited photos
 
@@ -25,7 +25,7 @@ The seven profiles use your supplied edited portraits, mapped to the names below
 | Adriaan | `assets/profiles/08.webp` | Adriana |
 
 1. Put the edited photos at the paths above. Portrait-oriented images around 900 × 1200 pixels are ideal. Only include files intended to be public.
-2. Edit **`profiles.js`** to change `displayName`, `realName`, `job`, `hobbies` (a list), `bio`, `redFlag`, or `photo`.
+2. Edit **`profiles.js`** to change `displayName`, `realName`, `job`, `hobbies` (a list), `bio`, `redFlag`, `photo`, or optional `originalPhoto`. An original photo is requested only after Reveal; the reveal then offers a toggle between the original and edited portraits.
 3. For different filenames or formats, change `photo`, for example to `./assets/profiles/01.webp`. Keep the `./` prefix and match capitalization exactly. Avoid embedding real names in the photo if Mickael should guess.
 4. Commit and push the photos and any data edits to `main`. Wait for the GitHub **pages build and deployment** run, then refresh. Missing images fall back to illustrations labelled **ILLUSTRATED DEMO**; a working photo removes its demo label.
 

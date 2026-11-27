@@ -231,3 +231,9 @@ body:has(.game) .masthead { padding-top: 13px; padding-bottom: 13px; }
 .mystery-mark { position: relative; z-index: 1; margin-bottom: 50px; font-size: 175px; line-height: 1; font-weight: 800; color: #ff617a; text-shadow: 0 8px 40px #ff44582a; }
 .preview-back .mystery-mark { color: #9f8eff; }
 @media (max-width: 700px) { .mystery-mark { font-size: 95px; margin-bottom: 30px; } }
+
+.original-badge { position: absolute; top: 14px; left: 14px; padding: 6px 9px; background: #111418d9; border: 1px solid #ffffff40; border-radius: 5px; color: white; font-size: 12px; pointer-events: none; }
+.photo-toggle { position: absolute; top: 12px; right: 12px; min-height: 44px; padding: 0 12px; color: white; background: #111418d9; border: 1px solid #ffffff55; font-size: 12px; }
+
+.showing-original .photo-wrap img { object-fit: contain; object-position: center; }
+.showing-original .portrait-shade { background: linear-gradient(transparent 65%, #07090ae6 100%); }

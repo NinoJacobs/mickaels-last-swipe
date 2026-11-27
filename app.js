@@ -180,10 +180,49 @@
     revealed = true;
     results[results.length - 1].revealed = true;
     document.querySelector('#identity').innerHTML = `Behind the glow-up: <strong>${esc(deck[index].realName)}</strong>`;
+    closeBio?.();
+    document.querySelector('.profile-summary h2').textContent = deck[index].realName;
+    showOriginalPhoto(deck[index]);
     const button = document.querySelector('#reveal');
     button.textContent = 'Identity revealed'; button.disabled = true;
     document.querySelector('#next').focus({preventScroll: true});
     announce(`It’s ${deck[index].realName}. Tap Next profile when you’re ready.`);
+  }
+  function showOriginalPhoto(profile) {
+    if (typeof profile.originalPhoto !== 'string' || !profile.originalPhoto.trim()) return;
+    const card = document.querySelector('#card');
+    const portrait = card.querySelector('.photo-wrap img');
+    // Fetch originals only after Reveal; the home screen and guessing card stay spoiler-free.
+    const original = new Image();
+    original.onload = () => {
+      if (!card.isConnected) return;
+      const label = document.createElement('span');
+      label.className = 'original-badge';
+      label.textContent = 'Original photo';
+      const toggle = document.createElement('button');
+      toggle.className = 'photo-toggle';
+      let showingOriginal = true;
+      function updatePortrait() {
+        card.classList.toggle('showing-original', showingOriginal);
+        portrait.src = showingOriginal ? profile.originalPhoto : profile.photo;
+        portrait.alt = showingOriginal ? `${profile.realName} — original photo` : `${profile.displayName} — edited portrait`;
+        label.hidden = !showingOriginal;
+        toggle.textContent = showingOriginal ? 'Show edited photo' : 'Show original photo';
+        card.querySelector('.demo-badge').hidden = true;
+        card.querySelector('.swipe-stamp').className = 'swipe-stamp';
+        if (!reducedMotion.matches) portrait.animate([{opacity: .2}, {opacity: 1}], {duration: 260, easing: 'ease-out'});
+      }
+      toggle.addEventListener('click', () => {
+        showingOriginal = !showingOriginal;
+        updatePortrait();
+      });
+      card.append(label, toggle);
+      updatePortrait();
+    };
+    original.onerror = () => {
+      if (card.isConnected) announce(`It’s ${profile.realName}. The original photo couldn’t load.`);
+    };
+    original.src = profile.originalPhoto;
   }
   function next() {
     if (phase !== 'decided') return;

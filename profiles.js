@@ -12,7 +12,8 @@ window.SWIPE_PROFILES = [
     ],
     "redFlag": "Prefers pooping at other people’s houses because home should be a place of peace.",
     "photo": "./assets/profiles/01.webp",
-    "bio": "Spent 18 years living rent-free and still talks about the glory days."
+    "bio": "Spent 18 years living rent-free and still talks about the glory days.",
+    "originalPhoto": "./assets/originals/01.webp"
   },
   {
     "displayName": "Clintina",
@@ -24,7 +25,8 @@ window.SWIPE_PROFILES = [
     ],
     "redFlag": "Brings her own Tupperware to a first date in case your meal looks better.",
     "photo": "./assets/profiles/03.webp",
-    "bio": "Needs somewhere to stay after a messy separation from a man who doesn’t exist."
+    "bio": "Needs somewhere to stay after a messy separation from a man who doesn’t exist.",
+    "originalPhoto": "./assets/originals/03.webp"
   },
   {
     "displayName": "Tristina",
@@ -36,7 +38,8 @@ window.SWIPE_PROFILES = [
     ],
     "redFlag": "Can’t answer an email but can investigate your ex using a reflection in a spoon.",
     "photo": "./assets/profiles/04.webp",
-    "bio": "Was told she had potential in Grade 3 and has been taking a well-earned break ever since."
+    "bio": "Was told she had potential in Grade 3 and has been taking a well-earned break ever since.",
+    "originalPhoto": "./assets/originals/04.webp"
   },
   {
     "displayName": "Hayley",
@@ -48,7 +51,8 @@ window.SWIPE_PROFILES = [
     ],
     "redFlag": "Currently banned from giving advice in three family WhatsApp groups.",
     "photo": "./assets/profiles/05.webp",
-    "bio": "Will fix your entire life while hers is actively on fire."
+    "bio": "Will fix your entire life while hers is actively on fire.",
+    "originalPhoto": "./assets/originals/05.webp"
   },
   {
     "displayName": "Henrietta",
@@ -60,7 +64,8 @@ window.SWIPE_PROFILES = [
     ],
     "redFlag": "Sleeps with a boiled egg on her bedside table in case she wakes up hungry. It’s been there since Tuesday.",
     "photo": "./assets/profiles/06.webp",
-    "bio": "Left the industry over a cash-flow dispute."
+    "bio": "Left the industry over a cash-flow dispute.",
+    "originalPhoto": "./assets/originals/06.webp"
   },
   {
     "displayName": "Leona",
@@ -72,7 +77,8 @@ window.SWIPE_PROFILES = [
     ],
     "redFlag": "Once left her own birthday early because she “didn’t know anyone there.”",
     "photo": "./assets/profiles/07.webp",
-    "bio": "Disappears at every party and returns holding food nobody remembers ordering."
+    "bio": "Disappears at every party and returns holding food nobody remembers ordering.",
+    "originalPhoto": "./assets/originals/07.webp"
   },
   {
     "displayName": "Adriana",
@@ -84,6 +90,7 @@ window.SWIPE_PROFILES = [
     ],
     "redFlag": "Once reported a suspicious man who turned out to be her own Uber Eats driver.",
     "photo": "./assets/profiles/08.webp",
-    "bio": "Knows who owns every car parked outside your house."
+    "bio": "Knows who owns every car parked outside your house.",
+    "originalPhoto": "./assets/originals/08.webp"
   }
 ];
